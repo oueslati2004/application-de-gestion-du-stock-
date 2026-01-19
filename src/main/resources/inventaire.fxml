@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="projet1.gestiondustock.InventoryController" spacing="10">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10" />
+    </padding>
+
+    <!-- TabPane for different sections -->
+    <TabPane fx:id="mainTabPane">
+        <!-- Suppliers Tab -->
+        <Tab text="Suppliers" closable="false">
+            <VBox spacing="10">
+                <TableView fx:id="suppliersTable">
+                    <columns>
+                        <TableColumn fx:id="supplierNameColumn" text="Supplier Name" />
+                        <TableColumn fx:id="supplierContactColumn" text="Contact" />
+                    </columns>
+                </TableView>
+                <Button fx:id="refreshSuppliersBtn" text="Refresh Suppliers" onAction="#refreshSuppliers" />
+            </VBox>
+        </Tab>
+
+        <!-- Locations Tab -->
+        <Tab text="Locations" closable="false">
+            <VBox spacing="10">
+                <TableView fx:id="locationsTable">
+                    <columns>
+                        <TableColumn fx:id="locationNameColumn" text="Location Name" />
+                        <TableColumn fx:id="locationAddressColumn" text="Address" />
+                    </columns>
+                </TableView>
+                <Button fx:id="refreshLocationsBtn" text="Refresh Locations" onAction="#refreshLocations" />
+            </VBox>
+        </Tab>
+
+        <!-- Products Tab -->
+        <Tab text="Products" closable="false">
+            <VBox spacing="10">
+                <TableView fx:id="productsTable">
+                    <columns>
+                        <TableColumn fx:id="productIdColumn" text="ID" />
+                        <TableColumn fx:id="productNameColumn" text="Name" />
+                        <TableColumn fx:id="productDescriptionColumn" text="Description" />
+                        <TableColumn fx:id="productCategoryColumn" text="Category" />
+                        <TableColumn fx:id="productPriceColumn" text="Price" />
+                        <TableColumn fx:id="productQuantityColumn" text="Quantity" />
+                        <TableColumn fx:id="productUnitColumn" text="Unit" />
+                        <TableColumn fx:id="productLocationColumn" text="Location" />
+                    </columns>
+                </TableView>
+                <Button fx:id="refreshProductsBtn" text="Refresh Products" onAction="#refreshProducts" />
+            </VBox>
+        </Tab>
+
+        <!-- External Orders Tab -->
+        <Tab text="External Orders" closable="false">
+            <VBox spacing="10">
+                <TableView fx:id="externalOrdersTable">
+                    <columns>
+                        <TableColumn fx:id="extOrderIdColumn" text="Order ID" />
+                        <TableColumn fx:id="extOrderSupplierColumn" text="Supplier" />
+                        <TableColumn fx:id="extOrderDateColumn" text="Order Date" />
+                        <TableColumn fx:id="extOrderExpectedDeliveryColumn" text="Expected Delivery" />
+                        <TableColumn fx:id="extOrderStatusColumn" text="Status" />
+                        <TableColumn fx:id="extOrderProductColumn" text="Product" />
+                        <TableColumn fx:id="extOrderTotalColumn" text="Total" />
+                    </columns>
+                </TableView>
+                <Button fx:id="refreshExternalOrdersBtn" text="Refresh External Orders" onAction="#refreshExternalOrders" />
+            </VBox>
+        </Tab>
+
+        <!-- Internal Orders Tab -->
+        <Tab text="Internal Orders" closable="false">
+            <VBox spacing="10">
+                <TableView fx:id="internalOrdersTable">
+                    <columns>
+                        <TableColumn fx:id="intOrderIdColumn" text="Order ID" />
+                        <TableColumn fx:id="intOrderLocationColumn" text="Location" />
+                        <TableColumn fx:id="intOrderRequestedByColumn" text="Requested By" />
+                        <TableColumn fx:id="intOrderDateRequestedColumn" text="Date Requested" />
+                        <TableColumn fx:id="intOrderDateRequiredColumn" text="Date Required" />
+                        <TableColumn fx:id="intOrderStatusColumn" text="Status" />
+                        <TableColumn fx:id="intOrderPriorityColumn" text="Priority" />
+                        <TableColumn fx:id="intOrderProductColumn" text="Product" />
+                    </columns>
+                </TableView>
+                <Button fx:id="refreshInternalOrdersBtn" text="Refresh Internal Orders" onAction="#refreshInternalOrders" />
+            </VBox>
+        </Tab>
+    </TabPane>
+
+    <!-- Status Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #34495e; -fx-border-color: #2c3e50; -fx-border-width: 1 0 0 0;">
+        <padding>
+            <Insets top="5" right="10" bottom="5" left="10" />
+        </padding>
+        <Label fx:id="statusLabel" text="Ready" style="-fx-text-fill: white;" />
+    </HBox>
+</VBox>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="projet1.gestiondustock.ExternalOrderController"
+            prefHeight="600.0" prefWidth="900.0">
+    <top>
+        <HBox alignment="CENTER" spacing="10" style="-fx-background-color: #8e44ad;">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="External Order Management" textFill="WHITE">
+                <font>
+                    <Font name="System Bold" size="24.0"/>
+                </font>
+            </Label>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="10" style="-fx-background-color: #f4f4f4;" prefWidth="300">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="Create External Order" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="orderIdField" promptText="Order ID" />
+            <ComboBox fx:id="supplierComboBox" promptText="Select Supplier" prefWidth="270" />
+            <DatePicker fx:id="orderDatePicker" promptText="Order Date" prefWidth="270" />
+            <DatePicker fx:id="expectedDeliveryDatePicker" promptText="Expected Delivery Date" prefWidth="270" />
+            <ComboBox fx:id="statusComboBox" promptText="Status" prefWidth="270" />
+            <TextField fx:id="totalAmountField" promptText="Total Amount" />
+            <TextArea fx:id="notesField" promptText="Notes" prefHeight="80" />
+
+            <Separator />
+            <Label text="Add Order Items" style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="productComboBox" promptText="Select Product" prefWidth="270" />
+            <HBox spacing="10">
+                <TextField fx:id="quantityField" promptText="Quantity" prefWidth="130" />
+                <TextField fx:id="unitPriceField" promptText="Unit Price" prefWidth="130" />
+            </HBox>
+            <Button fx:id="addItemBtn" text="Add Item" style="-fx-background-color: #3498db;" prefWidth="270" onAction="#addOrderItem"/>
+
+            <Separator />
+            <HBox spacing="10">
+                <Button fx:id="saveOrderBtn" text="Save Order" style="-fx-background-color: #2ecc71;" prefWidth="130" onAction="#saveOrder"/>
+                <Button fx:id="clearOrderBtn" text="Clear" style="-fx-background-color: #e74c3c;" prefWidth="130" onAction="#clearOrderFields"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                <Tab text="Order Items">
+                    <VBox spacing="10">
+                        <TableView fx:id="orderItemsTableView" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colItemProduct" text="Product" prefWidth="150"/>
+                                <TableColumn fx:id="colItemQuantity" text="Quantity" prefWidth="80"/>
+                                <TableColumn fx:id="colItemUnitPrice" text="Unit Price" prefWidth="100"/>
+                                <TableColumn fx:id="colItemTotal" text="Total" prefWidth="100"/>
+                                <TableColumn fx:id="colItemActions" text="Actions" prefWidth="80"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+                <Tab text="Orders List">
+                    <VBox spacing="10">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <TextField fx:id="searchOrderField" promptText="Search orders..." prefWidth="300"/>
+                            <Button fx:id="searchOrderBtn" text="Search" onAction="#searchOrders"/>
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button fx:id="refreshOrderBtn" text="Refresh" onAction="#refreshOrderTable"/>
+                            <Button fx:id="exportOrderBtn" text="Export" onAction="#exportOrderData"/>
+                        </HBox>
+                        <TableView fx:id="ordersTableView" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colOrderId" text="ID" prefWidth="60"/>
+                                <TableColumn fx:id="colOrderSupplier" text="Supplier" prefWidth="120"/>
+                                <TableColumn fx:id="colOrderDate" text="Date" prefWidth="100"/>
+                                <TableColumn fx:id="colExpectedDelivery" text="Expected Delivery" prefWidth="120"/>
+                                <TableColumn fx:id="colOrderStatus" text="Status" prefWidth="100"/>
+                                <TableColumn fx:id="colOrderTotal" text="Total" prefWidth="100"/>
+                                <TableColumn fx:id="colOrderActions" text="Actions" prefWidth="100"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+            </TabPane>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-background-color: #ecf0f1;">
+            <padding>
+                <Insets top="10" right="15" bottom="10" left="15"/>
+            </padding>
+            <Label fx:id="orderStatusLabel" text="Ready" HBox.hgrow="ALWAYS"/>
+            <Label fx:id="orderCountLabel" text="Total Orders: 0"/>
+        </HBox>
+    </bottom>
+</BorderPane>

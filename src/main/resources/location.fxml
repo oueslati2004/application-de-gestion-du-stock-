@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="projet1.gestiondustock.LocaleController"
+            prefHeight="600.0" prefWidth="800.0">
+    <!-- Top: Header -->
+    <top>
+        <HBox alignment="CENTER" spacing="10" style="-fx-background-color: #3498db;">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="Storage Location Management" textFill="WHITE">
+                <font>
+                    <Font name="System Bold" size="24.0"/>
+                </font>
+            </Label>
+        </HBox>
+    </top>
+
+    <!-- Left: Add/Edit Locale Form -->
+    <left>
+        <VBox spacing="10" style="-fx-background-color: #f4f4f4;" prefWidth="250">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="Add New Location" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="10" vgap="5">
+                <Label text="Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="localeNameField" promptText="Enter name" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Address:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="localeAddressField" promptText="Enter address" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+            <HBox spacing="10">
+                <Button fx:id="saveLocaleBtn" text="Save" style="-fx-background-color: #2ecc71;" prefWidth="100" onAction="#saveLocale"/>
+                <Button fx:id="clearLocaleBtn" text="Clear" style="-fx-background-color: #e74c3c;" prefWidth="100" onAction="#clearLocaleFields"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <!-- Center: Locale Table and Search -->
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <ComboBox fx:id="searchCriteriaCombo" promptText="Search by" prefWidth="150">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Name"/>
+                            <String fx:value="Address"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+                <TextField fx:id="searchLocaleField" promptText="Enter search term" prefWidth="200"/>
+                <Button fx:id="searchLocaleBtn" text="Search" onAction="#searchLocales"/>
+                <Button fx:id="clearSearchBtn" text="Clear" onAction="#clearSearch"/>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="refreshLocaleBtn" text="Refresh" onAction="#refreshLocaleTable"/>
+                <Button fx:id="exportLocaleBtn" text="Export" onAction="#exportLocaleData"/>
+            </HBox>
+            <TableView fx:id="localeTableView" VBox.vgrow="ALWAYS" >
+                <columns>
+                    <TableColumn fx:id="colLocaleName" text="Name" prefWidth="200" sortable="true"/>
+                    <TableColumn fx:id="colLocaleAddress" text="Address" prefWidth="300" sortable="true"/>
+                    <TableColumn fx:id="colLocaleActions" text="Actions" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- Bottom: Status Bar -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-background-color: #ecf0f1;">
+            <padding>
+                <Insets top="10" right="15" bottom="10" left="15"/>
+            </padding>
+            <Label fx:id="localeStatusLabel" text="Ready" HBox.hgrow="ALWAYS"/>
+            <Label fx:id="localeCountLabel" text="Total Locations: 0"/>
+        </HBox>
+    </bottom>
+</BorderPane>
